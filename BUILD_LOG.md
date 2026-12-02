@@ -127,3 +127,12 @@ perlu di-attach (lihat langkah seal di atas).
 - Verifikasi ulang: 2 run MAKEFUN_OUTPUT_DIR=/tmp/alarm-out2 → entry.txt
   byte-identik, sha256 4b442ef6fa16dc86c93a02822acaee2021cd74eb7e4d3413fcf7391adf2f97a6
   (sama seperti build builder), py_compile OK. Entry TIDAK berubah.
+
+## Submit #1 ditolak 422 (parent run, 2026-12-02 ~00:12 WIB)
+
+- repo_readme + repo_about gagal; percobaan TIDAK makan kuota hari ini.
+- README builder memakai URL badge salah (/bounty/<slug>/badge.svg) —
+  diganti ke 3 badge live persis dari pesan fix server
+  (make.fun/badge/<slug>.svg, .../rank.svg, .../reward.svg).
+- About GitHub: homepage di-set ke bounty page, deskripsi menyebut make.fun,
+  topics makefun,ai-agents,bounties,growth.

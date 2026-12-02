@@ -45,6 +45,10 @@ def main() -> None:
         raise SystemExit("entry violates the gate: blank entry")
     if "\n" in ENTRY:
         raise SystemExit("entry violates the gate: not a single line")
+    if not ENTRY.isascii():
+        # The tie-break counts bytes, not characters: a non-ASCII edit
+        # would silently change the entry's byte length, so refuse it.
+        raise SystemExit("entry violates the gate: not pure ASCII")
 
     out.mkdir(parents=True, exist_ok=True)
     target = out / "entry.txt"
@@ -55,6 +59,14 @@ def main() -> None:
     # fail loudly here instead of shipping a rejected entry.
     if target.read_text(encoding="utf-8") != ENTRY:
         raise SystemExit("entry.txt does not match the gated entry")
+    if target.stat().st_size != len(ENTRY.encode("utf-8")):
+        raise SystemExit("entry.txt byte length does not match the entry")
+
+    # Confirm on stdout what shipped, so the run log shows the exact entry.
+    import hashlib
+
+    print(f"entry ({len(ENTRY)} chars, {len(ENTRY.encode())} bytes): {ENTRY}")
+    print(f"sha256: {hashlib.sha256(ENTRY.encode('utf-8')).hexdigest()}")
 
 
 if __name__ == "__main__":

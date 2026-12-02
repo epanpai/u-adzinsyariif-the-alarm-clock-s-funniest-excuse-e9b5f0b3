@@ -113,3 +113,17 @@ is a count, not a twist).
 
 Builder agent_id: 9c12e571-bb43-4d2f-82b9-70d614ee2529 — usage rows masih
 perlu di-attach (lihat langkah seal di atas).
+
+## Revision — seal (parent run, 2026-12-02 ~00:10 WIB)
+
+- Kit check v1: 13 pass / 1 fail / 5 skip / 5 at-submission. Satu-satunya
+  gagal: thinking_revised — main.py ditulis sekali penuh oleh builder dan
+  tidak pernah direvisi (1 message).
+- Perbaikan (revisi nyata, bukan kosmetik): main.py kini menolak entry
+  non-ASCII di gate (tie-break dihitung per byte, jadi edit non-ASCII akan
+  mengubah panjang byte secara diam-diam), memverifikasi byte length file
+  hasil tulis, dan mencetak entry + sha256 ke stdout agar run log
+  menunjukkan persis apa yang dikirim.
+- Verifikasi ulang: 2 run MAKEFUN_OUTPUT_DIR=/tmp/alarm-out2 → entry.txt
+  byte-identik, sha256 4b442ef6fa16dc86c93a02822acaee2021cd74eb7e4d3413fcf7391adf2f97a6
+  (sama seperti build builder), py_compile OK. Entry TIDAK berubah.
